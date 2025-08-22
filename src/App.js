@@ -1,10 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import './App.css';
 
 function App() {
   const [activeTab, setActiveTab] = useState('about');
-  const imgRef = useRef(null);
-  const ENABLE_DYNAMIC_THEME = false; // keep sidebar sky blue
+  const [imageLoaded, setImageLoaded] = useState(false);
 
   const navItems = [
     { id: 'home', label: 'Home', icon: '🏠' },
@@ -15,85 +14,18 @@ function App() {
     { id: 'contact', label: 'Contact', icon: '✉️' }
   ];
 
-  // --- Dynamic theme helpers ---
-  const clamp = (num, min, max) => Math.min(Math.max(num, min), max);
-
-  const rgbToHsl = (r, g, b) => {
-    r /= 255; g /= 255; b /= 255;
-    const max = Math.max(r, g, b), min = Math.min(r, g, b);
-    let h, s, l = (max + min) / 2;
-    if (max === min) { h = s = 0; } else {
-      const d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      switch (max) {
-        case r: h = (g - b) / d + (g < b ? 6 : 1); break;
-        case g: h = (b - r) / d + 3; break;
-        default: h = (r - g) / d + 5; break;
-      }
-      h /= 6;
-    }
-    return { h: h * 360, s: s * 100, l: l * 100 };
+  const handleImageLoad = () => {
+    setImageLoaded(true);
   };
 
-  const hslToCss = ({ h, s, l }) => `hsl(${Math.round(h)} ${Math.round(s)}% ${Math.round(l)}%)`;
-
-  const darken = (hsl, amount) => ({ ...hsl, l: clamp(hsl.l - amount, 0, 100) });
-  const saturate = (hsl, amount) => ({ ...hsl, s: clamp(hsl.s + amount, 0, 100) });
-
-  const applyAccent = (rgb) => {
-    if (!ENABLE_DYNAMIC_THEME) return; // keep fixed sky blue theme
-    const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
-    const strong = darken(saturate(hsl, 5), 12);
-    const sidebarStart = darken(hsl, 55);
-    const sidebarMid = darken(hsl, 48);
-    const sidebarEnd = darken(hsl, 55);
-
-    const root = document.documentElement;
-    root.style.setProperty('--accent', hslToCss(hsl));
-    root.style.setProperty('--accent-strong', hslToCss(strong));
-    root.style.setProperty('--sidebar-start', hslToCss(sidebarStart));
-    root.style.setProperty('--sidebar-mid', hslToCss(sidebarMid));
-    root.style.setProperty('--sidebar-end', hslToCss(sidebarEnd));
-  };
-
-  const extractDominantColor = (imageEl) => {
-    try {
-      const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d');
-      const size = 50;
-      canvas.width = size; canvas.height = size;
-      ctx.drawImage(imageEl, 0, 0, size, size);
-      const { data } = ctx.getImageData(0, 0, size, size);
-      let r = 0, g = 0, b = 0, count = 0;
-      for (let i = 0; i < data.length; i += 4 * 5) { // sample every 5px
-        const alpha = data[i + 3];
-        if (alpha < 128) continue;
-        r += data[i];
-        g += data[i + 1];
-        b += data[i + 2];
-        count++;
-      }
-      if (count === 0) return null;
-      return { r: Math.round(r / count), g: Math.round(g / count), b: Math.round(b / count) };
-    } catch (_) {
-      return null;
+  const handleImageError = (e) => {
+    setImageLoaded(false);
+    e.target.style.display = 'none';
+    const fallback = e.target.nextSibling;
+    if (fallback) {
+      fallback.style.display = 'flex';
     }
   };
-
-  const handleImageLoad = (e) => {
-    if (!ENABLE_DYNAMIC_THEME) return;
-    const rgb = extractDominantColor(e.target);
-    if (rgb) applyAccent(rgb);
-  };
-
-  useEffect(() => {
-    if (!ENABLE_DYNAMIC_THEME) return;
-    const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth > 0) {
-      const rgb = extractDominantColor(img);
-      if (rgb) applyAccent(rgb);
-    }
-  }, []);
 
   const renderContent = () => {
     switch (activeTab) {
@@ -107,15 +39,15 @@ function App() {
             
             <div className="about-description">
               <p>
-                I am a creative and quick-thinking individual with experience in online communication, 
-                relationship-building, system design, web development, and digital marketing. 
-                I have over two years of industry experience and four years of freelance experience, 
-                with a Bachelor's degree in computer science.
+                I am a passionate and enthusiastic diploma student with a keen interest in web development, 
+                programming, and digital technology. I enjoy learning new skills and am excited about 
+                creating innovative solutions. I have basic knowledge of programming concepts and am 
+                eager to gain practical experience in the field of computer science.
               </p>
             </div>
 
             <div className="about-section">
-              <h2>Web Developer & Mobile Developer</h2>
+              <h2>Computer Science and Engineering Diploma Student</h2>
               
               <div className="personal-info">
                 <div className="info-column">
@@ -140,11 +72,11 @@ function App() {
                   </div>
                   <div className="info-item">
                     <span className="arrow">→</span>
-                    <span><strong>Degree:</strong> Diploma in Computer Science and Engineering</span>
+                    <span><strong>Course:</strong> Diploma in Computer Science and Engineering</span>
                   </div>
                   <div className="info-item">
                     <span className="arrow">→</span>
-                    <span><strong>Freelance:</strong> Available</span>
+                    <span><strong>Status:</strong> Student</span>
                   </div>
                 </div>
 
@@ -157,12 +89,12 @@ function App() {
             </div>
 
             <div className="about-section">
-              <h2>Freelance Career</h2>
+              <h2>Academic Goals</h2>
               <div className="underline"></div>
               <p>
-                My freelancing journey has been focused on web and mobile applications, 
-                marketing materials, and design projects. I am dedicated and committed 
-                to excellence in every project I undertake.
+                My academic journey focuses on mastering programming fundamentals, web development 
+                technologies, and software engineering principles. I am committed to learning and 
+                developing practical skills that will prepare me for a successful career in technology.
               </p>
             </div>
           </div>
@@ -220,13 +152,13 @@ function App() {
         <div className="profile-section">
           <div className="profile-picture">
             <img 
-              ref={imgRef}
               src="image.png" 
               alt="Ashwin"
               onLoad={handleImageLoad}
-              onError={(e) => {
-                e.target.style.display = 'none';
-                e.target.nextSibling.style.display = 'flex';
+              onError={handleImageError}
+              style={{ 
+                opacity: imageLoaded ? 1 : 0.7,
+                filter: imageLoaded ? 'none' : 'brightness(1.2) contrast(1.1)'
               }}
             />
             <div className="profile-fallback">

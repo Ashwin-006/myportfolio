@@ -1,6 +1,6 @@
 /* Theme Variables */
 :root {
-  /* Sky blue accent palette */
+  /* Vibrant sky blue accent palette */
   --accent: #38bdf8;             /* sky-400 */
   --accent-strong: #0ea5e9;      /* sky-500 */
   --accent-contrast: #ffffff;
@@ -8,6 +8,12 @@
   --sidebar-start: #0c4a6e;      /* sky-900 */
   --sidebar-mid: #0369a1;        /* sky-700 */
   --sidebar-end: #0c4a6e;        /* sky-900 */
+  /* Additional vibrant colors */
+  --purple: #a855f7;
+  --pink: #ec4899;
+  --orange: #f97316;
+  --green: #10b981;
+  --yellow: #eab308;
 }
 
 /* Reset and base styles */
@@ -19,13 +25,66 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #96ceb4 75%, #feca57 100%);
   min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Floating cartoon elements */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  width: 120px;
+  height: 120px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: -1;
+  animation: float 6s ease-in-out infinite;
+}
+
+body::before {
+  top: 10%;
+  left: 5%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23ff6b6b' opacity='0.15'/%3E%3Ccircle cx='30' cy='30' r='15' fill='%234ecdc4' opacity='0.15'/%3E%3Ccircle cx='70' cy='70' r='20' fill='%2345b7d1' opacity='0.15'/%3E%3C/svg%3E");
+  animation-delay: 0s;
+}
+
+body::after {
+  top: 60%;
+  right: 8%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='20' y='20' width='60' height='60' rx='10' fill='%2396ceb4' opacity='0.15'/%3E%3Ccircle cx='40' cy='40' r='8' fill='%23feca57' opacity='0.15'/%3E%3Ccircle cx='60' cy='60' r='12' fill='%23ff6b6b' opacity='0.15'/%3E%3C/svg%3E");
+  animation-delay: 3s;
+}
+
+/* Additional floating elements */
+.App::before {
+  content: '🌈';
+  position: fixed;
+  top: 20%;
+  right: 15%;
+  font-size: 3rem;
+  opacity: 0.1;
+  z-index: -1;
+  animation: float 8s ease-in-out infinite 2s;
+}
+
+.App::after {
+  content: '🎨';
+  position: fixed;
+  bottom: 20%;
+  left: 10%;
+  font-size: 2.5rem;
+  opacity: 0.1;
+  z-index: -1;
+  animation: float 7s ease-in-out infinite 1s;
 }
 
 .App {
   display: flex;
   min-height: 100vh;
+  position: relative;
 }
 
 /* Sidebar Styles */
@@ -38,10 +97,34 @@ body {
   flex-direction: column;
   box-shadow: 5px 0 25px rgba(0, 0, 0, 0.15);
   position: fixed;
+  top: 0;
+  left: 0;
   height: 100vh;
   overflow-y: auto;
   backdrop-filter: blur(10px);
   border-right: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 1000;
+}
+
+/* Sidebar cartoon decorations */
+.sidebar::before {
+  content: '💻';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.5rem;
+  opacity: 0.7;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.sidebar::after {
+  content: '🎨';
+  position: absolute;
+  bottom: 5rem;
+  right: 1rem;
+  font-size: 1.5rem;
+  opacity: 0.7;
+  animation: bounce 2s ease-in-out infinite 1s;
 }
 
 /* Profile Section */
@@ -49,6 +132,16 @@ body {
   text-align: center;
   margin-bottom: 2rem;
   animation: fadeInDown 0.8s ease-out;
+  position: relative;
+}
+
+.profile-section::before {
+  content: '✨';
+  position: absolute;
+  top: -0.5rem;
+  left: 2rem;
+  font-size: 1.2rem;
+  animation: sparkle 2s ease-in-out infinite;
 }
 
 .profile-picture {
@@ -58,27 +151,25 @@ body {
   border-radius: 50%;
   overflow: hidden;
   border: 4px solid var(--accent);
-  box-shadow: 0 8px 25px color-mix(in srgb, var(--accent) 40%, transparent);
+  box-shadow: 0 8px 25px color-mix(in srgb, var(--accent) 40%, transparent), 0 0 30px rgba(0, 0, 0, 0.2);
   transition: all 0.3s ease;
   position: relative;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .profile-picture::before {
   content: '';
   position: absolute;
-  top: -2px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
-  background: conic-gradient(from 0deg, var(--accent), #38bdf8, #0ea5e9, #0284c7, var(--accent));
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  background: conic-gradient(from 0deg, var(--accent), var(--purple), var(--pink), var(--orange), var(--accent));
   border-radius: 50%;
   z-index: -1;
   animation: rotate 3s linear infinite;
 }
 
-.profile-picture:hover {
+.profile-picture:hover { 
   transform: scale(1.05);
-  box-shadow: 0 12px 35px color-mix(in srgb, var(--accent) 60%, transparent);
+  box-shadow: 0 12px 35px color-mix(in srgb, var(--accent) 60%, transparent); 
 }
 
 .profile-picture img {
@@ -86,6 +177,14 @@ body {
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.profile-picture img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
 }
 
 .profile-fallback {
@@ -99,6 +198,8 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 3px solid rgba(255, 255, 255, 0.3);
 }
 
 .profile-name {
@@ -108,6 +209,16 @@ body {
   margin: 0;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   letter-spacing: 1px;
+  position: relative;
+}
+
+.profile-name::after {
+  content: '🚀';
+  position: absolute;
+  top: -0.5rem;
+  right: -2rem;
+  font-size: 1rem;
+  animation: rocket 3s ease-in-out infinite;
 }
 
 /* Social Media Icons */
@@ -117,6 +228,17 @@ body {
   gap: 1.2rem;
   margin-bottom: 2.5rem;
   animation: fadeInUp 0.8s ease-out 0.2s both;
+  position: relative;
+}
+
+.social-icons::before {
+  content: '🌟';
+  position: absolute;
+  top: -1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.2rem;
+  animation: twinkle 2s ease-in-out infinite;
 }
 
 .social-icon {
@@ -132,13 +254,14 @@ body {
   transition: all 0.4s ease;
   border: 2px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(10px);
+  position: relative;
 }
 
-.social-icon:hover {
-  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-  transform: translateY(-5px) scale(1.1);
-  box-shadow: 0 8px 25px color-mix(in srgb, var(--accent) 50%, transparent);
-  border-color: var(--accent);
+.social-icon:hover { 
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong)); 
+  transform: translateY(-5px) scale(1.1); 
+  box-shadow: 0 8px 25px color-mix(in srgb, var(--accent) 50%, transparent); 
+  border-color: var(--accent); 
 }
 
 .social-icon i {
@@ -155,6 +278,16 @@ body {
   flex: 1;
   margin-bottom: 2rem;
   animation: fadeInUp 0.8s ease-out 0.4s both;
+  position: relative;
+}
+
+.navigation::before {
+  content: '🎯';
+  position: absolute;
+  top: -0.5rem;
+  left: 0;
+  font-size: 1.2rem;
+  animation: target 2s ease-in-out infinite;
 }
 
 .nav-item {
@@ -228,6 +361,16 @@ body {
   padding-top: 1.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
   animation: fadeInUp 0.8s ease-out 0.6s both;
+  position: relative;
+}
+
+.sidebar-footer::before {
+  content: '🎉';
+  position: absolute;
+  top: -0.5rem;
+  left: 0;
+  font-size: 1.2rem;
+  animation: celebrate 2s ease-in-out infinite;
 }
 
 .footer-text {
@@ -248,10 +391,32 @@ body {
   flex: 1;
   margin-left: 280px;
   padding: 3rem;
-  background: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 182, 193, 0.1), rgba(173, 216, 230, 0.1));
   min-height: 100vh;
   backdrop-filter: blur(10px);
   box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+/* Main content cartoon decorations */
+.main-content::before {
+  content: '🎨';
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  font-size: 2rem;
+  opacity: 0.1;
+  animation: paint 4s ease-in-out infinite;
+}
+
+.main-content::after {
+  content: '💡';
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  font-size: 2rem;
+  opacity: 0.1;
+  animation: lightbulb 3s ease-in-out infinite;
 }
 
 /* About Content Styles */
@@ -259,6 +424,17 @@ body {
   max-width: 900px;
   margin: 0 auto;
   animation: fadeIn 1s ease-out;
+  position: relative;
+}
+
+.about-content::before {
+  content: '🚀';
+  position: absolute;
+  top: -1rem;
+  left: -2rem;
+  font-size: 2rem;
+  opacity: 0.1;
+  animation: rocket 4s ease-in-out infinite;
 }
 
 .content-header {
@@ -268,21 +444,27 @@ body {
 }
 
 .content-header h1 {
-  color: #2c3e50;
+  color: #1a1a1a;
   font-size: 3.5rem;
   font-weight: 800;
   margin-bottom: 1.5rem;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  background: linear-gradient(135deg, #2c3e50, #3498db);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8), 0 0 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.content-header h1::before {
+  content: '⭐';
+  position: absolute;
+  top: -1rem;
+  left: -2rem;
+  font-size: 1.5rem;
+  animation: star 2s ease-in-out infinite;
 }
 
 .underline {
   width: 100px;
   height: 5px;
-  background: linear-gradient(90deg, var(--accent), #9b59b6);
+  background: linear-gradient(90deg, var(--accent), var(--purple), var(--pink));
   margin: 0 auto;
   border-radius: 3px;
   box-shadow: 0 2px 10px rgba(52, 152, 219, 0.3);
@@ -295,14 +477,25 @@ body {
   border-radius: 20px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+}
+
+.about-description::before {
+  content: '💭';
+  position: absolute;
+  top: -1rem;
+  left: 2rem;
+  font-size: 1.5rem;
+  animation: thought 3s ease-in-out infinite;
 }
 
 .about-description p {
   font-size: 1.2rem;
   line-height: 1.9;
-  color: #34495e;
+  color: #1a1a1a;
   text-align: justify;
-  font-weight: 500;
+  font-weight: 600;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.6);
 }
 
 .about-section {
@@ -312,15 +505,26 @@ body {
   border-radius: 20px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+
+.about-section::before {
+  content: '🎯';
+  position: absolute;
+  top: -1rem;
+  left: 2rem;
+  font-size: 1.5rem;
+  animation: target 2s ease-in-out infinite;
 }
 
 .about-section h2 {
-  color: #2c3e50;
+  color: #1a1a1a;
   font-size: 2rem;
   font-weight: 700;
   margin-bottom: 2rem;
   text-align: center;
   position: relative;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8), 0 0 15px rgba(0, 0, 0, 0.2);
 }
 
 .about-section h2::after {
@@ -331,7 +535,7 @@ body {
   transform: translateX(-50%);
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, #3498db, #9b59b6);
+  background: linear-gradient(90deg, var(--accent), var(--purple));
   border-radius: 2px;
 }
 
@@ -360,6 +564,17 @@ body {
   border-radius: 12px;
   transition: all 0.3s ease;
   border: 1px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+
+.info-item::before {
+  content: '✨';
+  position: absolute;
+  top: -0.5rem;
+  right: 0.5rem;
+  font-size: 0.8rem;
+  opacity: 0.6;
+  animation: sparkle 2s ease-in-out infinite;
 }
 
 .info-item:hover {
@@ -379,6 +594,16 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  position: relative;
+}
+
+.illustration::before {
+  content: '🎨';
+  position: absolute;
+  top: -1rem;
+  right: -1rem;
+  font-size: 1.5rem;
+  animation: paint 3s ease-in-out infinite;
 }
 
 .cartoon-person {
@@ -392,6 +617,17 @@ body {
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
   border: 3px solid rgba(255, 255, 255, 0.8);
   transition: all 0.3s ease;
+  position: relative;
+}
+
+.cartoon-person::before {
+  content: '👨‍💻';
+  position: absolute;
+  top: -2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+  animation: code 2s ease-in-out infinite;
 }
 
 .cartoon-person:hover {
@@ -413,6 +649,22 @@ body {
   text-align: center;
   padding: 6rem 2rem;
   animation: fadeIn 1s ease-out;
+  position: relative;
+}
+
+.home-content::before,
+.resume-content::before,
+.portfolio-content::before,
+.services-content::before,
+.contact-content::before {
+  content: '🎉';
+  position: absolute;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3rem;
+  opacity: 0.1;
+  animation: celebrate 3s ease-in-out infinite;
 }
 
 .home-content h1,
@@ -420,13 +672,10 @@ body {
 .portfolio-content h1,
 .services-content h1,
 .contact-content h1 {
-  color: #2c3e50;
+  color: #1a1a1a;
   font-size: 3.5rem;
   margin-bottom: 1.5rem;
-  background: linear-gradient(135deg, #2c3e50, #3498db);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8), 0 0 20px rgba(0, 0, 0, 0.3);
 }
 
 .home-content p,
@@ -455,19 +704,30 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 1.3rem;
-  box-shadow: 0 8px 25px color-mix(in srgb, var(--accent) 40%, transparent);
+  box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
   transition: all 0.4s ease;
   z-index: 1000;
   backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.scroll-top::before {
+  content: '🚀';
+  position: absolute;
+  top: -1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  animation: rocket 2s ease-in-out infinite;
 }
 
 .scroll-top:hover {
   background: linear-gradient(135deg, var(--accent-strong), #0284c7);
   transform: translateY(-5px) scale(1.1);
-  box-shadow: 0 12px 35px color-mix(in srgb, var(--accent) 60%, transparent);
+  box-shadow: 0 12px 35px rgba(52, 152, 219, 0.6);
 }
 
-/* Animations */
+/* Enhanced Animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -508,6 +768,67 @@ body {
   to {
     transform: rotate(360deg);
   }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+  50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+}
+
+@keyframes rocket {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(5deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes target {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.1) rotate(10deg); }
+}
+
+@keyframes celebrate {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.2) rotate(15deg); }
+}
+
+@keyframes paint {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(15deg); }
+}
+
+@keyframes lightbulb {
+  0%, 100% { opacity: 0.1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.1); }
+}
+
+@keyframes star {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.2) rotate(180deg); }
+}
+
+@keyframes thought {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes code {
+  0%, 100% { transform: translateX(-50%) rotate(0deg); }
+  50% { transform: translateX(-50%) rotate(10deg); }
 }
 
 /* Responsive Design */
@@ -551,6 +872,14 @@ body {
     right: 1.5rem;
     width: 50px;
     height: 50px;
+  }
+
+  /* Hide some decorations on mobile */
+  .sidebar::before,
+  .sidebar::after,
+  .main-content::before,
+  .main-content::after {
+    display: none;
   }
 }
 
